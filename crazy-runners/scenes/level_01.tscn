@@ -2,9 +2,12 @@
 
 [ext_resource type="TileSet" uid="uid://oct5nxag3vuc" path="res://resources/platform_tileset.tres" id="1_bpt1m"]
 [ext_resource type="PackedScene" uid="uid://dtgosouql2ofb" path="res://scenes/player.tscn" id="2_4lj41"]
+[ext_resource type="Script" uid="uid://bfay1m4xgngjl" path="res://scripts/level_01.gd" id="2_j60wy"]
 [ext_resource type="PackedScene" uid="uid://dfvndjg7g1ta3" path="res://scenes/objects/finish_flag.tscn" id="3_mofoo"]
+[ext_resource type="PackedScene" uid="uid://xmtc361fv4uq" path="res://scenes/ui/chronometer.tscn" id="4_nr3cb"]
 
 [node name="Level01" type="Node2D" unique_id=1298201888]
+script = ExtResource("2_j60wy")
 
 [node name="Decorations" type="TileMapLayer" parent="." unique_id=1422170731]
 tile_map_data = PackedByteArray("AAACAAUAAAANAAEAAAAFAAQAAQACAAAAAAAPAAUAAAAHAAMAAAABAAQAAQACAAAAAAABAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAAJAAQAAQADAAEAAAANAAQAAQACAAEAAAARAAQAAQACAAEAAAAJAAgAAQABAAMAAAAMAAgAAQABAAMAAAA=")
@@ -19,3 +22,5 @@ position = Vector2(303, 322)
 
 [node name="FinishFlag" parent="." unique_id=224998759 instance=ExtResource("3_mofoo")]
 position = Vector2(1128, 353)
+
+[node name="Chronometer" parent="." unique_id=68430154 instance=ExtResource("4_nr3cb")]
