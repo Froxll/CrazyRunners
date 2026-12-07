@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b0bm6xui54pbq"]
+
+[ext_resource type="Script" uid="uid://nrt3e8b4ent1" path="res://scripts/moving_saw.gd" id="1_qjopn"]
+[ext_resource type="Texture2D" uid="uid://cyotjbj21mvk6" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/saw.svg" id="2_ns8uk"]
+
+[sub_resource type="Curve2D" id="Curve2D_6wp3u"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250, 0)
+}
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4g5wo"]
+radius = 28.01785
+
+[node name="MovingSaw" type="Path2D" unique_id=987341635]
+curve = SubResource("Curve2D_6wp3u")
+script = ExtResource("1_qjopn")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1556742695]
+rotates = false
+loop = false
+
+[node name="Saw" type="Area2D" parent="PathFollow2D" unique_id=1008352793]
+collision_layer = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="PathFollow2D/Saw" unique_id=1534650183]
+texture = ExtResource("2_ns8uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Saw" unique_id=1165049096]
+shape = SubResource("CircleShape2D_4g5wo")
