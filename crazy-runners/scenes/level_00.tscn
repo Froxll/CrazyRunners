@@ -7,6 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://2tvbi4bcqk6j" path="res://scenes/thwomp.tscn" id="5_rtran"]
 [ext_resource type="PackedScene" uid="uid://cdbiw04lr6yye" path="res://scenes/timed_block.tscn" id="6_dxhgd"]
 [ext_resource type="PackedScene" uid="uid://cfpd52lh5vkb3" path="res://scenes/timed_switch.tscn" id="7_gg1uk"]
+[ext_resource type="PackedScene" uid="uid://b0bm6xui54pbq" path="res://scenes/moving_saw.tscn" id="8_gg1uk"]
+
+[sub_resource type="Curve2D" id="Curve2D_ra8ls"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -41, 262, 0, 0, 0, 0, 180, 29, 0, 0, 0, 0, 0, 0)
+}
+point_count = 3
 
 [node name="Level01" type="Node2D" unique_id=865332713]
 
@@ -26,6 +33,10 @@ position = Vector2(474, 356)
 
 [node name="Spike2" parent="." unique_id=762592704 instance=ExtResource("3_6vcuh")]
 position = Vector2(799, 676)
+scale = Vector2(3.415, 0.9)
+
+[node name="Spike3" parent="." unique_id=1579750947 instance=ExtResource("3_6vcuh")]
+position = Vector2(1695, 676)
 scale = Vector2(3.415, 0.9)
 
 [node name="Springpad" parent="." unique_id=441448820 instance=ExtResource("4_kcbs5")]
@@ -62,3 +73,10 @@ block_color = 1
 [node name="TimedBlock7" parent="." unique_id=924880632 instance=ExtResource("6_dxhgd")]
 position = Vector2(1874, 211)
 block_color = 1
+
+[node name="MovingSaw" parent="." unique_id=987341635 instance=ExtResource("8_gg1uk")]
+position = Vector2(248, 125)
+
+[node name="MovingSaw2" parent="." unique_id=986220485 instance=ExtResource("8_gg1uk")]
+position = Vector2(407, 57)
+curve = SubResource("Curve2D_ra8ls")
