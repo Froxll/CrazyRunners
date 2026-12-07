@@ -93,8 +93,8 @@ func _ready() -> void:
     camera.drag_horizontal_enabled = false
     camera.drag_vertical_enabled = false
 
-    camera.anchor_mode = Camera2D.ANCHOR_MODE_DRAG_CENTER
-    camera.offset = Vector2.ZERO
+	camera.anchor_mode = Camera2D.ANCHOR_MODE_DRAG_CENTER
+	camera.offset = Vector2.ZERO
 
     var visible_width := get_viewport_rect().size.x / camera.zoom.x
     var offset_x := visible_width * (0.5 - player_screen_ratio)
@@ -102,7 +102,7 @@ func _ready() -> void:
     camera_x = global_position.x + offset_x
     camera.global_position = Vector2(camera_x, camera_fixed_y)
 
-    camera.reset_physics_interpolation()
+	camera.reset_physics_interpolation()
 
     camera.enabled = true
     camera.make_current()
@@ -420,7 +420,7 @@ func update_camera(delta: float) -> void:
 
     var weight := 1.0 - exp(-camera_follow_speed * delta)
 
-    camera_x = lerpf(camera_x, target_x, weight)
+	camera_x = lerpf(camera_x, target_x, weight)
 
     camera.global_position = Vector2(
         camera_x,

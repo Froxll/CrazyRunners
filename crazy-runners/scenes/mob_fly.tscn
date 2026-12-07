@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://bb5num1ny8r6q"]
+
+[ext_resource type="Texture2D" uid="uid://dpulj3cm2otay" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Enemies/Default/bee_a.png" id="1_bikpt"]
+[ext_resource type="Script" uid="uid://bw14msjg8mhhk" path="res://scripts/mob_fly.gd" id="1_jkx8f"]
+[ext_resource type="Texture2D" uid="uid://b0k714cmuokfb" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Enemies/Default/fly_a.png" id="1_l0na0"]
+[ext_resource type="Texture2D" uid="uid://cfwrpp55676wt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Enemies/Default/bee_b.png" id="2_jkx8f"]
+[ext_resource type="Texture2D" uid="uid://b6gbhum6re1m4" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Enemies/Default/fly_b.png" id="2_vd3ju"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgqhy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bikpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jkx8f")
+}],
+"loop": true,
+"name": &"bee",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l0na0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vd3ju")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpivu"]
+size = Vector2(46, 41)
+
+[node name="MobFly" type="Area2D"]
+script = ExtResource("1_jkx8f")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lgqhy")
+animation = &"bee"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 5.5)
+shape = SubResource("RectangleShape2D_wpivu")
