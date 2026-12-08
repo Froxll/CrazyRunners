@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://3n3xkuax5dwq"]
+[gd_scene load_steps=0 format=3 uid="uid://3n3xkuax5dwq"]
 
 [ext_resource type="Script" uid="uid://cs5dutv5grdxy" path="res://scripts/springpad.gd" id="1_jko7k"]
 [ext_resource type="Texture2D" uid="uid://jcid0ivqtqfe" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/spring_out.png" id="2_cwksx"]
