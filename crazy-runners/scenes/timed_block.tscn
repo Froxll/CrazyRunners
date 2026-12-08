@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cdbiw04lr6yye"]
+[gd_scene load_steps=0 format=3 uid="uid://cdbiw04lr6yye"]
 
 [ext_resource type="Texture2D" uid="uid://dcodkaxftgdxw" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/block_blue.svg" id="1_8yruy"]
 [ext_resource type="Script" uid="uid://bxuc5cbwnekq7" path="res://scripts/timed_block.gd" id="1_p4k73"]
