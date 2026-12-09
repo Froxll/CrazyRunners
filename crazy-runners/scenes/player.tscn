@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dtgosouql2ofb"]
+[gd_scene format=3 uid="uid://dtgosouql2ofb"]
 
 [ext_resource type="Texture2D" uid="uid://cpf4gk1ecmiwd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_idle.png" id="1_qhqgy"]
 [ext_resource type="Script" uid="uid://bdsxfk0gvhjv5" path="res://scripts/player.gd" id="1_qlg0r"]
@@ -12,16 +12,32 @@
 [ext_resource type="Texture2D" uid="uid://dqn622qmbajmm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_walk_a.png" id="4_60mlk"]
 [ext_resource type="Texture2D" uid="uid://d0fhklgqxlfdm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/dash_haut_1_sans_fumee.png" id="4_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://bj0ygtef3yfb2" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_walk_b.png" id="5_i4ail"]
+[ext_resource type="Texture2D" uid="uid://do2tbqc1htli3" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_01.png" id="5_wnwbv"]
+[ext_resource type="Texture2D" uid="uid://cqm5ng4kqb661" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_02.png" id="6_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://tgk4lkxgwxqs" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_03.png" id="7_487ah"]
+[ext_resource type="Texture2D" uid="uid://cwik3d3anmp8b" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_front.png" id="8_md1ol"]
 [ext_resource type="Texture2D" uid="uid://dy00gsw87ggjt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_01.png" id="9_a38lo"]
 [ext_resource type="Texture2D" uid="uid://dplxvssc3q6jy" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_front.png" id="9_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://cqs7jheby8fly" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_02.png" id="10_4ni07"]
 [ext_resource type="Texture2D" uid="uid://bxuttt6gwcprd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_03.png" id="11_l71n6"]
 [ext_resource type="Texture2D" uid="uid://c4ia2pd3cvxhm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_04.png" id="12_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://c2cx0slx1ralq" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_duck.png" id="13_31cv2"]
+[ext_resource type="Texture2D" uid="uid://dtg1yfrqlcfoi" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_idle.png" id="13_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://8anyt5b8an3s" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_front.png" id="14_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://bttb3lepj867q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_01.png" id="14_fulsm"]
+[ext_resource type="Texture2D" uid="uid://dsxivqswgfblq" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_a.png" id="14_ujl30"]
 [ext_resource type="Texture2D" uid="uid://cobocd3exjg8" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_02.png" id="15_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://dnkpb53w08w36" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_b.png" id="15_31cv2"]
+[ext_resource type="Texture2D" uid="uid://bkpilyh862ldd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_jump.png" id="15_pf23h"]
 [ext_resource type="Texture2D" uid="uid://dg3u7asg5hnas" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_03.png" id="16_60mlk"]
 [ext_resource type="Texture2D" uid="uid://bddxkeqjcwqbt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_04.png" id="17_i4ail"]
+[ext_resource type="Texture2D" uid="uid://cedihf7nycu6q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_01.png" id="21_md1ol"]
+[ext_resource type="Texture2D" uid="uid://cs11c2gph5up5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_02.png" id="22_bj30b"]
+[ext_resource type="Texture2D" uid="uid://be2y1k4yf0err" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_03.png" id="23_jc3p3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
+atlas = ExtResource("13_ke2ow")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tuyoq"]
 animations = [{
@@ -40,6 +56,26 @@ animations = [{
 "loop": 1,
 "name": &"BeigeJump",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_4r5pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wnwbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_487ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}],
+"loop": 0,
+"name": &"BeigeToGreenTransform",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -95,9 +131,64 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("13_31cv2")
+}],
+"loop": 1,
+"name": &"GreenGlide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf23h")
+}],
+"loop": 1,
+"name": &"GreenIdle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_pf23h")
+}],
+"loop": 1,
+"name": &"GreenJump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}],
+"loop": 0,
+"name": &"GreenToYellowTransform",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_31cv2")
+}],
+"loop": 1,
+"name": &"GreenWalk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("1_qhqgy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -105,7 +196,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_qlg0r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Jump",
 "speed": 5.0
 }, {
@@ -116,7 +207,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_qlg0r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Walk",
 "speed": 7.0
 }, {
@@ -150,26 +241,28 @@ size = Vector2(58, 78)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
 size = Vector2(61, 80)
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=676587105 groups=["player"]]
 script = ExtResource("1_qlg0r")
 speed = 400.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1893118555]
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"GravityFlip"
+animation = &"GreenToYellowTransform"
+frame = 4
+frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1314719402]
 position = Vector2(-1, 19)
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="JumpSound" type="AudioStreamPlayer2D" parent="."]
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=422229316]
 
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=127629276]
 
-[node name="Hurtbox" type="Area2D" parent="." groups=["player_hurtbox"]]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=748655666 groups=["player_hurtbox"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1181638712]
 position = Vector2(-0.5, 18)
 shape = SubResource("RectangleShape2D_tuyoq")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=208454219]
