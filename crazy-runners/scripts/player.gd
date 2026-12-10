@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = $Camera2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
 @onready var dash_sound: AudioStreamPlayer = $SFX/DashSound
 
@@ -131,6 +132,7 @@ func _ready() -> void:
 	nearby_transform_signs.clear()
 
 	up_direction = Vector2.UP
+	rotation = 0.0
 
 	animated_sprite.rotation = 0.0
 	animated_sprite.flip_h = false
@@ -147,6 +149,7 @@ func _ready() -> void:
 	camera_fixed_y = camera.global_position.y
 
 	camera.top_level = true
+	camera.ignore_rotation = true
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 
@@ -532,6 +535,7 @@ func start_form_transition(new_form: int) -> bool:
 	# Reinitialiser l'orientation physique
 	gravity_inverted = false
 	up_direction = Vector2.UP
+	rotation = 0.0
 
 	# Reinitialiser l'orientation visuelle
 	animated_sprite.flip_h = false
@@ -628,6 +632,7 @@ func finish_form_transition() -> void:
 	# Reinitialiser la gravite
 	gravity_inverted = false
 	up_direction = Vector2.UP
+	rotation = 0.0
 
 	# Reinitialiser les mouvements
 	velocity = Vector2.ZERO
@@ -683,13 +688,9 @@ func _on_animation_finished() -> void:
 
 			is_gravity_flipping = false
 
-			if gravity_inverted:
-
-				animated_sprite.rotation = PI
-
-			else:
-
-				animated_sprite.rotation = 0.0
+			# La rotation est deja appliquee au Player entier.
+			# Ne pas faire pivoter le sprite une seconde fois.
+			animated_sprite.rotation = 0.0
 
 			var direction := Input.get_axis(
 				"move_left",
@@ -697,6 +698,30 @@ func _on_animation_finished() -> void:
 			)
 
 			update_animation(direction)
+
+
+# =====================================
+# ORIENTATION COMMUNE SPRITE + HITBOX
+# =====================================
+
+func apply_gravity_orientation() -> void:
+
+	# Conserver le centre de la collision au meme endroit
+	# lorsque tout le Player pivote de 180 degres.
+	var old_collision_center := collision_shape.global_position
+
+	# La rotation du CharacterBody2D entraine ses enfants,
+	# donc le sprite ET la CollisionShape2D.
+	rotation = PI if gravity_inverted else 0.0
+
+	# Compense le decalage eventuel de la hitbox dans Player.
+	global_position += old_collision_center - collision_shape.global_position
+
+	# Eviter une double rotation visuelle.
+	animated_sprite.rotation = 0.0
+
+	# Evite l'interpolation visuelle de la bascule instantanee.
+	reset_physics_interpolation()
 
 
 # =====================================
@@ -731,7 +756,8 @@ func toggle_gravity() -> void:
 
 	velocity.y = 0.0
 
-	animated_sprite.rotation = 0.0
+	# Appliquer la rotation a la hitbox et au sprite ensemble.
+	apply_gravity_orientation()
 	animated_sprite.flip_h = false
 
 	animated_sprite.stop()
