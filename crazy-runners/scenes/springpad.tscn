@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cs5dutv5grdxy" path="res://scripts/springpad.gd" id="1_jko7k"]
 [ext_resource type="Texture2D" uid="uid://jcid0ivqtqfe" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/spring_out.png" id="2_cwksx"]
 [ext_resource type="Texture2D" uid="uid://nop73cg2usc4" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/spring.png" id="3_rahej"]
-[ext_resource type="AudioStream" uid="uid://bb4qyufptwesp" path="res://resources/BoingSound.wav" id="4_cwksx"]
+[ext_resource type="AudioStream" uid="uid://bgifaklioqy4t" path="res://assets/Sound/BoingSound.wav" id="4_cwksx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kv060"]
 animations = [{

@@ -3,7 +3,7 @@ extends Control
 signal next_level_requested
 
 @export var three_star_max_sec: float = 15.0
-@export var two_star_max_sec: float = 30.0
+@export var two_star_max_sec: float = 35.0
 @export var star_filled_texture: Texture2D
 @export var star_empty_texture: Texture2D
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 		%QuitButton.pressed.connect(_on_quit_pressed)
 
 func open_victory(final_time: float) -> void:
-	var formatted := SaveManager.format_time(final_time) if Engine.has_singleton("SaveManager") or has_node("/root/SaveManager") else "%.2f s" % final_time
+	var formatted : String = SaveManager.format_time(final_time) if Engine.has_singleton("SaveManager") or has_node("/root/SaveManager") else "%.2f s" % final_time
 	if has_node("%TimeLabel"):
 		%TimeLabel.text = "Time: " + formatted
 

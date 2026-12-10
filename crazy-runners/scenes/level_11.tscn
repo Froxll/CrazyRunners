@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=4 uid="uid://dp74ks1w3d7ms"]
+[gd_scene load_steps=14 format=4 uid="uid://cwehv62u2vpsf"]
 
 [ext_resource type="TileSet" uid="uid://oct5nxag3vuc" path="res://resources/platform_tileset.tres" id="1_k4wad"]
+[ext_resource type="Script" uid="uid://dmajft7n3htke" path="res://scripts/level_11.gd" id="1_tuq4b"]
 [ext_resource type="PackedScene" uid="uid://dtgosouql2ofb" path="res://scenes/player.tscn" id="2_n7e6d"]
 [ext_resource type="PackedScene" uid="uid://omk2i644t10u" path="res://scenes/Spike.tscn" id="3_n7e6d"]
 [ext_resource type="PackedScene" uid="uid://b3eq5bo6e2hnu" path="res://scenes/transform_sign.tscn" id="4_f6q08"]
@@ -9,8 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://bb5num1ny8r6q" path="res://scenes/mob_fly.tscn" id="7_lsukb"]
 [ext_resource type="PackedScene" uid="uid://b2adc0w1nnram" path="res://scenes/panneau.tscn" id="7_p1tbi"]
 [ext_resource type="PackedScene" uid="uid://cdbiw04lr6yye" path="res://scenes/timed_block.tscn" id="8_nhmbv"]
+[ext_resource type="PackedScene" uid="uid://dfvndjg7g1ta3" path="res://scenes/objects/finish_flag.tscn" id="10_85d4n"]
+[ext_resource type="PackedScene" uid="uid://xmtc361fv4uq" path="res://scenes/ui/chronometer.tscn" id="12_cq3or"]
+[ext_resource type="PackedScene" uid="uid://bmgq3cjv0t23h" path="res://scenes/ui/main_menu.tscn" id="13_hytav"]
 
 [node name="Level11" type="Node2D"]
+script = ExtResource("1_tuq4b")
 
 [node name="Background" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAABAAUAAQABAAAAAAAFAAUAAQABAAAAAAAJAAUAAQABAAAAAAANAAUAAQABAAAAAAARAAUAAQABAAAAAAAVAAUAAQACAAEAAAAVAAEAAQAAAAAAAAARAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAABAAEAAQAAAAAAAAD9/wEAAQAAAAAAAAAZAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAAhAAEAAQAAAAAAAAAlAAEAAQAAAAAAAAApAAEAAQAAAAAAAAAtAAEAAQAAAAAAAAAxAAEAAQAAAAAAAAA1AAEAAQAAAAAAAAA5AAEAAQAAAAAAAAA9AAEAAQAAAAAAAABBAAEAAQAAAAAAAABFAAEAAQAAAAAAAABJAAEAAQAAAAAAAABNAAEAAQAAAAAAAABRAAEAAQAAAAAAAABVAAEAAQAAAAAAAABZAAEAAQAAAAAAAABdAAEAAQAAAAAAAABhAAEAAQAAAAAAAAAZAAUAAQACAAEAAAAdAAUAAQABAAEAAAAhAAUAAQACAAEAAAAlAAUAAQACAAEAAAApAAUAAQACAAEAAAAtAAUAAQABAAEAAAAxAAUAAQABAAEAAAA1AAUAAQABAAAAAAA5AAUAAQABAAAAAAA9AAUAAQABAAAAAABBAAUAAQABAAAAAABFAAUAAQABAAAAAABJAAUAAQABAAAAAABNAAUAAQABAAAAAABRAAUAAQABAAAAAABVAAUAAQABAAAAAABZAAUAAQABAAAAAAAMAAkAAQAAAAMAAAAQAAkAAQAAAAMAAAAZAAkAAQABAAMAAAAeAAkAAQABAAMAAAAiAAkAAQABAAMAAAAmAAkAAQABAAMAAAAqAAkAAQABAAMAAAA2AAkAAQAAAAMAAAA6AAkAAQAAAAMAAAA+AAkAAQAAAAMAAABCAAkAAQAAAAMAAABGAAkAAQAAAAMAAABKAAkAAQAAAAMAAABOAAkAAQAAAAMAAABSAAkAAQAAAAMAAABWAAkAAQAAAAMAAABaAAkAAQAAAAMAAAA=")

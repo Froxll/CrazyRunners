@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://xmtc361fv4uq"]
+[gd_scene load_steps=0 format=3 uid="uid://xmtc361fv4uq"]
 
 [ext_resource type="Script" uid="uid://8g81fstp8py8" path="res://scripts/chronometer.gd" id="1_gmnqs"]
 [ext_resource type="FontFile" uid="uid://c1dkqvwpqj457" path="res://assets/fonts/edo_sz/edosz.ttf" id="2_guvod"]

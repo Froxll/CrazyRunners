@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dfvndjg7g1ta3"]
+[gd_scene load_steps=0 format=3 uid="uid://dfvndjg7g1ta3"]
 
 [ext_resource type="Script" uid="uid://b6bp8wdxu8eo1" path="res://scripts/finish_flag.gd" id="1_8ks72"]
 [ext_resource type="Texture2D" uid="uid://54i111a3glt4" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/flag_red_a.png" id="1_calht"]

@@ -4,9 +4,9 @@ signal play_requested
 signal resume_requested
 
 const LEVEL_PATHS := {
-	"tuto": "res://scenes/level_10.tscn",
-	"level_1": "res://scenes/level_01.tscn",
-	"level_2": "res://scenes/level_02.tscn",
+	"tuto": "res://scenes/level_00.tscn",
+	"level_1": "res://scenes/level_10.tscn",
+	"level_2": "res://scenes/level_11.tscn",
 	"level_3": "res://scenes/level_03.tscn",
 }
 

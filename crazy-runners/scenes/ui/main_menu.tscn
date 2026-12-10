@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bmgq3cjv0t23h"]
+[gd_scene load_steps=0 format=3 uid="uid://bmgq3cjv0t23h"]
 
 [ext_resource type="Script" uid="uid://nwgccppuhrhc" path="res://scripts/main_menu.gd" id="1_sl1te"]
 [ext_resource type="Texture2D" uid="uid://bjavcea2np3jm" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeRed.png" id="2_fe2o3"]

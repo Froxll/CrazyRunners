@@ -1,7 +1,7 @@
 extends Node2D
 
 const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
-const NEXT_LEVEL_PATH := "res://scenes/level_03.tscn"
+const NEXT_LEVEL_PATH := "res://scenes/level_11.tscn"
 
 var _menu: Control = null
 var _victory_screen: Control = null

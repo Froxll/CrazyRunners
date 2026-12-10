@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
 @onready var dash_sound: AudioStreamPlayer = $SFX/DashSound
+@onready var transform_sound: AudioStreamPlayer = $SFX/TransformSound
 
 
 # =====================================
@@ -490,7 +491,7 @@ func start_form_transition(new_form: int) -> bool:
 			transition_queue.clear()
 			is_transforming = false
 			return false
-
+	transform_sound.play()
 	# Lancer la premiere animation
 	play_next_transition_step()
 

@@ -40,8 +40,8 @@
 [ext_resource type="Texture2D" uid="uid://bia6aawmoek3k" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_01.png" id="35_2dvfe"]
 [ext_resource type="Texture2D" uid="uid://dnr7inbdlc6fk" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_02.png" id="36_giy8y"]
 [ext_resource type="Texture2D" uid="uid://dgwin2en2lq48" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_03.png" id="37_fdfoy"]
-[ext_resource type="AudioStream" uid="uid://nhshnywesxyk" path="res://resources/DashSound.wav" id="39_giy8y"]
-[ext_resource type="AudioStream" uid="uid://c2oa3kornx543" path="res://resources/TransformSound.wav" id="42_giy8y"]
+[ext_resource type="AudioStream" uid="uid://bu5nocoux4xle" path="res://assets/Sound/DashSound.wav" id="39_2dvfe"]
+[ext_resource type="AudioStream" uid="uid://dvpc3mkvhdht8" path="res://assets/Sound/TransformSound.wav" id="42_giy8y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
 atlas = ExtResource("13_ke2ow")
@@ -297,7 +297,7 @@ shape = SubResource("RectangleShape2D_tuyoq")
 stream = ExtResource("23_4ni07")
 
 [node name="DashSound" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("39_giy8y")
+stream = ExtResource("39_2dvfe")
 
 [node name="BounceSound" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("25_31cv2")

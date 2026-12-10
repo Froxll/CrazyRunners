@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://hk6ncyhn6b50"]
+[gd_scene load_steps=14 format=3 uid="uid://hk6ncyhn6b50"]
 
 [ext_resource type="Script" uid="uid://bred6n2lk6ogm" path="res://victory_screen.gd" id="1_1juoc"]
 [ext_resource type="Texture2D" uid="uid://cmatmvt2dlbvb" path="res://assets/PaperUIKit/PNGs/Buttons/CheckboxStarFill.png" id="2_u4hde"]
@@ -26,7 +26,7 @@ texture = ExtResource("5_a2cu1")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjqpx"]
 texture = ExtResource("5_a2cu1")
 
-[node name="VictoryScreen" type="Control" unique_id=239747547]
+[node name="VictoryScreen" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 0
@@ -36,7 +36,7 @@ script = ExtResource("1_1juoc")
 star_filled_texture = ExtResource("2_u4hde")
 star_empty_texture = ExtResource("6_uycue")
 
-[node name="Background" type="TextureRect" parent="." unique_id=771745368]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,7 +50,7 @@ grow_vertical = 2
 texture = ExtResource("2_wbi6c")
 expand_mode = 1
 
-[node name="TitleLabel" type="Label" parent="." unique_id=432307971]
+[node name="TitleLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 197.0
@@ -62,7 +62,7 @@ theme_override_fonts/font = ExtResource("3_u4hde")
 theme_override_font_sizes/font_size = 45
 text = "Level Complete"
 
-[node name="TimeLabel" type="Label" parent="." unique_id=234047474]
+[node name="TimeLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 649.0
@@ -74,7 +74,7 @@ theme_override_fonts/font = ExtResource("3_u4hde")
 theme_override_font_sizes/font_size = 45
 text = "Time: 00:00.00"
 
-[node name="NextLevelButton" type="Button" parent="." unique_id=1968713111]
+[node name="NextLevelButton" type="Button" parent="."]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 1
@@ -96,7 +96,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_pi7c6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ggqyy")
 text = "Next Level"
 
-[node name="QuitButton" type="Button" parent="." unique_id=1049887079]
+[node name="QuitButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 204.0
@@ -110,7 +110,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_if5gt")
 theme_override_styles/hover = SubResource("StyleBoxTexture_jjqpx")
 text = "Quit"
 
-[node name="Star1" type="TextureRect" parent="." unique_id=1205513360]
+[node name="Star1" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 409.0
@@ -120,7 +120,7 @@ offset_bottom = 421.0
 texture = ExtResource("6_uycue")
 expand_mode = 1
 
-[node name="Star2" type="TextureRect" parent="." unique_id=2140826041]
+[node name="Star2" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 634.0
@@ -130,7 +130,7 @@ offset_bottom = 421.0
 texture = ExtResource("6_uycue")
 expand_mode = 1
 
-[node name="Star3" type="TextureRect" parent="." unique_id=1533943894]
+[node name="Star3" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 509.0
