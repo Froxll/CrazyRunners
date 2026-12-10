@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dtgosouql2ofb"]
+[gd_scene format=3 uid="uid://dtgosouql2ofb"]
 
 [ext_resource type="Texture2D" uid="uid://cpf4gk1ecmiwd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_idle.png" id="1_qhqgy"]
 [ext_resource type="Script" uid="uid://bdsxfk0gvhjv5" path="res://scripts/player.gd" id="1_qlg0r"]
@@ -31,13 +31,16 @@
 [ext_resource type="Texture2D" uid="uid://bkpilyh862ldd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_jump.png" id="15_pf23h"]
 [ext_resource type="Texture2D" uid="uid://dg3u7asg5hnas" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_03.png" id="16_60mlk"]
 [ext_resource type="Texture2D" uid="uid://bddxkeqjcwqbt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_04.png" id="17_i4ail"]
+[ext_resource type="Texture2D" uid="uid://cedihf7nycu6q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_01.png" id="21_md1ol"]
+[ext_resource type="Texture2D" uid="uid://cs11c2gph5up5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_02.png" id="22_bj30b"]
 [ext_resource type="AudioStream" uid="uid://cj1p20a7726ps" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump.ogg" id="23_4ni07"]
+[ext_resource type="Texture2D" uid="uid://be2y1k4yf0err" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_03.png" id="23_jc3p3"]
 [ext_resource type="AudioStream" uid="uid://21ri1gbkc1ef" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump-high.ogg" id="24_ujl30"]
 [ext_resource type="AudioStream" uid="uid://kgh7vx5a232s" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_bump.ogg" id="25_31cv2"]
 [ext_resource type="AudioStream" uid="uid://cdrr8lqh44jgr" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_hurt.ogg" id="26_pf23h"]
-[ext_resource type="Texture2D" uid="uid://cedihf7nycu6q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_01.png" id="21_md1ol"]
-[ext_resource type="Texture2D" uid="uid://cs11c2gph5up5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_02.png" id="22_bj30b"]
-[ext_resource type="Texture2D" uid="uid://be2y1k4yf0err" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_03.png" id="23_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://bia6aawmoek3k" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_01.png" id="35_2dvfe"]
+[ext_resource type="Texture2D" uid="uid://dnr7inbdlc6fk" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_02.png" id="36_giy8y"]
+[ext_resource type="Texture2D" uid="uid://dgwin2en2lq48" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/yellow_to_green_03.png" id="37_fdfoy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
 atlas = ExtResource("13_ke2ow")
@@ -49,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_fulsm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BeigeIdle",
 "speed": 5.0
 }, {
@@ -57,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_4r5pv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BeigeJump",
 "speed": 5.0
 }, {
@@ -88,7 +91,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_i4ail")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BeigeWalk",
 "speed": 5.0
 }, {
@@ -96,7 +99,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_smehm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"DashLeft",
 "speed": 5.0
 }, {
@@ -104,7 +107,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ur7pv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"DashRight",
 "speed": 5.0
 }, {
@@ -112,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_y4r1p")
 }],
-"loop": true,
+"loop": 1,
 "name": &"DashUp",
 "speed": 5.0
 }, {
@@ -129,7 +132,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("12_ke2ow")
 }],
-"loop": false,
+"loop": 0,
 "name": &"GravityFlip",
 "speed": 16.0
 }, {
@@ -234,9 +237,29 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("14_4r5pv")
 }],
-"loop": false,
+"loop": 0,
 "name": &"YellowToBeigeTransform",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2dvfe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_giy8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_fdfoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}],
+"loop": 0,
+"name": &"YellowToGreenTransform",
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
@@ -246,12 +269,12 @@ size = Vector2(58, 78)
 size = Vector2(61, 80)
 
 [node name="Player" type="CharacterBody2D" unique_id=676587105 groups=["player"]]
+z_index = 2
 script = ExtResource("1_qlg0r")
-speed = 400.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1893118555]
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"GreenToYellowTransform"
+animation = &"YellowToGreenTransform"
 frame = 4
 frame_progress = 1.0
 
@@ -259,24 +282,24 @@ frame_progress = 1.0
 position = Vector2(-1, 19)
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="Hurtbox" type="Area2D" parent="." groups=["player_hurtbox"]]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1621191345 groups=["player_hurtbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1181638712]
 position = Vector2(-0.5, 18)
 shape = SubResource("RectangleShape2D_tuyoq")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=671976929]
 
-[node name="SFX" type="Node" parent="."]
+[node name="SFX" type="Node" parent="." unique_id=571825006]
 
-[node name="JumpSound" type="AudioStreamPlayer" parent="SFX"]
+[node name="JumpSound" type="AudioStreamPlayer" parent="SFX" unique_id=22468998]
 stream = ExtResource("23_4ni07")
 
-[node name="DashSound" type="AudioStreamPlayer" parent="SFX"]
+[node name="DashSound" type="AudioStreamPlayer" parent="SFX" unique_id=1414702882]
 stream = ExtResource("24_ujl30")
 
-[node name="BounceSound" type="AudioStreamPlayer" parent="SFX"]
+[node name="BounceSound" type="AudioStreamPlayer" parent="SFX" unique_id=659773232]
 stream = ExtResource("25_31cv2")
 
-[node name="DeathSound" type="AudioStreamPlayer" parent="SFX"]
+[node name="DeathSound" type="AudioStreamPlayer" parent="SFX" unique_id=650182712]
 stream = ExtResource("26_pf23h")

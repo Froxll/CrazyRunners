@@ -8,12 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cdbiw04lr6yye" path="res://scenes/timed_block.tscn" id="6_dxhgd"]
 [ext_resource type="PackedScene" uid="uid://cfpd52lh5vkb3" path="res://scenes/timed_switch.tscn" id="7_gg1uk"]
 [ext_resource type="PackedScene" uid="uid://b0bm6xui54pbq" path="res://scenes/moving_saw.tscn" id="8_gg1uk"]
-
-[sub_resource type="Curve2D" id="Curve2D_ra8ls"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -41, 262, 0, 0, 0, 0, 180, 29, 0, 0, 0, 0, 0, 0)
-}
-point_count = 3
+[ext_resource type="PackedScene" uid="uid://b3eq5bo6e2hnu" path="res://scenes/transform_sign.tscn" id="9_ra8ls"]
+[ext_resource type="Texture2D" uid="uid://cugdqmisb1dvm" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/hud_player_yellow.svg" id="10_8ldw8"]
 
 [node name="Level01" type="Node2D" unique_id=865332713]
 
@@ -27,9 +23,7 @@ tile_set = ExtResource("1_2nwr0")
 
 [node name="Player" parent="." unique_id=1411972496 instance=ExtResource("1_bvxu8")]
 position = Vector2(43, 296)
-
-[node name="Spike" parent="." unique_id=2025803881 instance=ExtResource("3_6vcuh")]
-position = Vector2(474, 356)
+speed = 300.0
 
 [node name="Spike2" parent="." unique_id=762592704 instance=ExtResource("3_6vcuh")]
 position = Vector2(799, 676)
@@ -77,6 +71,16 @@ block_color = 1
 [node name="MovingSaw" parent="." unique_id=987341635 instance=ExtResource("8_gg1uk")]
 position = Vector2(248, 125)
 
-[node name="MovingSaw2" parent="." unique_id=986220485 instance=ExtResource("8_gg1uk")]
-position = Vector2(407, 57)
-curve = SubResource("Curve2D_ra8ls")
+[node name="TransformSign" parent="." unique_id=1151927995 instance=ExtResource("9_ra8ls")]
+position = Vector2(247, 352)
+target_form = 1
+yellow_icon = ExtResource("10_8ldw8")
+
+[node name="TransformSign2" parent="." unique_id=115989924 instance=ExtResource("9_ra8ls")]
+position = Vector2(374, 352)
+target_form = 2
+yellow_icon = ExtResource("10_8ldw8")
+
+[node name="TransformSign3" parent="." unique_id=793881895 instance=ExtResource("9_ra8ls")]
+position = Vector2(502, 352)
+yellow_icon = ExtResource("10_8ldw8")

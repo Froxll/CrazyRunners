@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b3eq5bo6e2hnu"]
+
+[ext_resource type="Script" uid="uid://cypnsvs0fqxkc" path="res://scripts/transform_sign.gd" id="1_1of4o"]
+[ext_resource type="Texture2D" uid="uid://xuga1ps4n7au" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/sign.svg" id="1_7n5vs"]
+[ext_resource type="Texture2D" uid="uid://c2yssl7ftjn6v" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/hud_player_beige.svg" id="2_4ltv1"]
+[ext_resource type="Texture2D" uid="uid://3ti0r3xe4ysr" path="res://assets/kenney_new-platformer-pack-1.1/Vector/Tiles/hud_player_green.svg" id="3_3t8jf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ixiq"]
+size = Vector2(26.55699, 31.386602)
+
+[node name="TransformSign" type="Area2D" unique_id=1151927995]
+collision_layer = 0
+script = ExtResource("1_1of4o")
+beige_icon = ExtResource("2_4ltv1")
+green_icon = ExtResource("3_3t8jf")
+
+[node name="Pannel" type="Sprite2D" parent="." unique_id=1695183819]
+texture = ExtResource("1_7n5vs")
+
+[node name="HelmetIcon" type="Sprite2D" parent="." unique_id=1016760180]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_4ltv1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=906942521]
+position = Vector2(-1.499999, -24.224997)
+scale = Vector2(4.255, 4.255)
+shape = SubResource("RectangleShape2D_8ixiq")
