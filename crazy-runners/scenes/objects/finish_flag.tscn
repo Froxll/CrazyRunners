@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dfvndjg7g1ta3"]
+
+[ext_resource type="Script" uid="uid://b6bp8wdxu8eo1" path="res://scripts/finish_flag.gd" id="1_8ks72"]
+[ext_resource type="Texture2D" uid="uid://54i111a3glt4" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/flag_red_a.png" id="1_calht"]
+[ext_resource type="Texture2D" uid="uid://d2te74f2ewl0c" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/flag_red_b.png" id="3_anrj4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5qiyj"]
+size = Vector2(64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qiyj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_calht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_anrj4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="FinishFlag" type="Area2D" unique_id=224998759]
+script = ExtResource("1_8ks72")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=224034528]
+shape = SubResource("RectangleShape2D_5qiyj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=976386134]
+sprite_frames = SubResource("SpriteFrames_5qiyj")
+frame_progress = 0.84828895

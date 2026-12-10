@@ -1,0 +1,426 @@
+[gd_scene format=3 uid="uid://bmgq3cjv0t23h"]
+
+[ext_resource type="Script" uid="uid://nwgccppuhrhc" path="res://scripts/main_menu.gd" id="1_sl1te"]
+[ext_resource type="Texture2D" uid="uid://bjavcea2np3jm" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeRed.png" id="2_fe2o3"]
+[ext_resource type="Texture2D" uid="uid://d2lpx1g4dgut3" path="res://assets/PaperUIKit/PNGs/Backgrounds/BackgroundSaveMenu.png" id="2_m1kxf"]
+[ext_resource type="FontFile" uid="uid://c1dkqvwpqj457" path="res://assets/fonts/edo_sz/edosz.ttf" id="3_uhagc"]
+[ext_resource type="Texture2D" uid="uid://b3byvwjo1s4yx" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeGreen.png" id="3_x2yvf"]
+[ext_resource type="Texture2D" uid="uid://ccqnt74uj2c2e" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeBlue.png" id="6_uhagc"]
+[ext_resource type="Texture2D" uid="uid://ciifbhn8jyh82" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeWhiteActive.png" id="7_btxxm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qiyj"]
+texture = ExtResource("3_x2yvf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wb0q5"]
+texture = ExtResource("3_x2yvf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uhagc"]
+texture = ExtResource("3_x2yvf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ggqyy"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q85j6"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m1kxf"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x2yvf"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btxxm"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8g5eo"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_soh3c"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi7c6"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i8wvc"]
+texture = ExtResource("6_uhagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ixiq"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_457ha"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jckc"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vfdhy"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6lir0"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mykme"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fcxd5"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67y34"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mh3gk"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t2iyv"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5vu0l"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3qkp8"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3trg"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ay7j3"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_moim5"]
+texture = ExtResource("7_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_if5gt"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjqpx"]
+texture = ExtResource("2_fe2o3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t3k7l"]
+texture = ExtResource("2_fe2o3")
+
+[node name="MainMenu" type="Control" unique_id=1952479510]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -50.0
+offset_right = -5.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sl1te")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1516644451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="MenuCard" type="Control" parent="." unique_id=650145622]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 711.0
+offset_bottom = 280.0
+
+[node name="TextureRect" type="TextureRect" parent="MenuCard" unique_id=345501619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 212.0
+offset_top = 69.0
+offset_right = 260.0
+offset_bottom = 282.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m1kxf")
+expand_mode = 1
+
+[node name="PlayButton" type="Button" parent="MenuCard" unique_id=1053537298]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 0
+offset_left = 651.0
+offset_top = 420.0
+offset_right = 900.0
+offset_bottom = 536.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_5qiyj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wb0q5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uhagc")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="MenuCard" unique_id=254457184]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 297.0
+offset_top = 417.0
+offset_right = 546.0
+offset_bottom = 533.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_ggqyy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q85j6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_m1kxf")
+text = "Quit"
+
+[node name="ControlsButton" type="Button" parent="MenuCard" unique_id=1655256971]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 297.0
+offset_top = 301.0
+offset_right = 546.0
+offset_bottom = 417.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_x2yvf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btxxm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8g5eo")
+text = "Controls"
+
+[node name="LevelsButton" type="Button" parent="MenuCard" unique_id=1683111507]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 651.0
+offset_top = 301.0
+offset_right = 900.0
+offset_bottom = 417.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_soh3c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pi7c6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i8wvc")
+text = "Levels"
+
+[node name="Label" type="Label" parent="MenuCard" unique_id=521437804]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 105.0
+offset_right = 873.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 75
+text = "Crazy 
+Runners
+"
+horizontal_alignment = 1
+
+[node name="ControlsPanel" type="Control" parent="." unique_id=1312096636]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="ControlsPanel" unique_id=434398260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 212.0
+offset_top = 69.0
+offset_right = 931.0
+offset_bottom = 522.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m1kxf")
+expand_mode = 1
+
+[node name="BackButton" type="Button" parent="ControlsPanel" unique_id=1404639648]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 297.0
+offset_top = 417.0
+offset_right = 546.0
+offset_bottom = 533.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_8ixiq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_457ha")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7jckc")
+text = "Back"
+
+[node name="MoveLeftLabel" type="Label" parent="ControlsPanel" unique_id=1096567403]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 141.0
+offset_right = 559.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Move Left : Q / Left Arrow"
+
+[node name="MoveRightLabel" type="Label" parent="ControlsPanel" unique_id=403173150]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 216.0
+offset_right = 578.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Move Right : D / Right Arrow"
+
+[node name="JumpLabel" type="Label" parent="ControlsPanel" unique_id=413534660]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 291.0
+offset_right = 404.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Jump : Space "
+
+[node name="DashLabel" type="Label" parent="ControlsPanel" unique_id=133620279]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 366.0
+offset_right = 391.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Dash : Shift"
+
+[node name="MoveUpLabel" type="Label" parent="ControlsPanel" unique_id=1767047457]
+layout_mode = 0
+offset_left = 669.0
+offset_top = 141.0
+offset_right = 881.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Move Up : Up Arrow"
+
+[node name="TransformLabel" type="Label" parent="ControlsPanel" unique_id=559501525]
+layout_mode = 0
+offset_left = 669.0
+offset_top = 216.0
+offset_right = 822.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Transform : T"
+
+[node name="InvertGravityLabel" type="Label" parent="ControlsPanel" unique_id=1541371783]
+layout_mode = 0
+offset_left = 669.0
+offset_top = 291.0
+offset_right = 865.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Invert Gravity : E"
+
+[node name="OpenMenuLabel" type="Label" parent="ControlsPanel" unique_id=881816044]
+layout_mode = 0
+offset_left = 669.0
+offset_top = 366.0
+offset_right = 847.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 25
+text = "Open Menu : Esc"
+
+[node name="LevelsPanel" type="Control" parent="." unique_id=1945063310]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 297.0
+offset_top = 301.0
+offset_right = 337.0
+offset_bottom = 341.0
+
+[node name="TextureRect" type="TextureRect" parent="LevelsPanel" unique_id=98796010]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -232.0
+offset_right = 634.0
+offset_bottom = 221.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m1kxf")
+expand_mode = 1
+
+[node name="TutoButton" type="Button" parent="LevelsPanel" unique_id=288196608]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -181.0
+offset_right = 249.0
+offset_bottom = -65.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_vfdhy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6lir0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mykme")
+text = "Tutorial"
+
+[node name="Level1Button" type="Button" parent="LevelsPanel" unique_id=2005569685]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 307.0
+offset_top = -181.0
+offset_right = 556.0
+offset_bottom = -65.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_fcxd5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_67y34")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mh3gk")
+text = "Level 1"
+
+[node name="Level2Button" type="Button" parent="LevelsPanel" unique_id=1128991892]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -36.0
+offset_right = 249.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_t2iyv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5vu0l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3qkp8")
+text = "Level 2"
+
+[node name="Level3Button" type="Button" parent="LevelsPanel" unique_id=849313029]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 328.0
+offset_top = -36.0
+offset_right = 577.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_h3trg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ay7j3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_moim5")
+text = "Level 3"
+
+[node name="LevelsBackButton" type="Button" parent="LevelsPanel" unique_id=461750725]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 116.0
+offset_right = 249.0
+offset_bottom = 232.0
+theme_override_fonts/font = ExtResource("3_uhagc")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_if5gt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jjqpx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t3k7l")
+text = "Back"

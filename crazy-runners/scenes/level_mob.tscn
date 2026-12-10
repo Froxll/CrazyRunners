@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://b2eywgjbl31l7"]
+[gd_scene format=4 uid="uid://b2eywgjbl31l7"]
 
 [ext_resource type="TileSet" uid="uid://oct5nxag3vuc" path="res://resources/platform_tileset.tres" id="1_gi5ws"]
 [ext_resource type="PackedScene" uid="uid://dtgosouql2ofb" path="res://scenes/player.tscn" id="2_4j06k"]

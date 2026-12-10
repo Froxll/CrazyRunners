@@ -15,9 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="CrazyRunners"
-run/main_scene="uid://dyxmk87wn8pwk"
+run/main_scene="uid://tfx7sll3y5bq"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+SaveManager="*uid://be31yrb7xhoge"
 
 [display]
 
