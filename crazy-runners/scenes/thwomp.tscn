@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://2tvbi4bcqk6j"]
+[gd_scene format=3 uid="uid://2tvbi4bcqk6j"]
 
 [ext_resource type="Script" uid="uid://b3yqy2inlewqt" path="res://scripts/thwomp.gd" id="1_63i7e"]
 [ext_resource type="Texture2D" uid="uid://b3eod584cgeie" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Enemies/Default/block_fall.png" id="1_g2yiq"]
