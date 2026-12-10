@@ -7,6 +7,9 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = $Camera2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
+@onready var dash_sound: AudioStreamPlayer = $SFX/DashSound
+
 
 
 # =====================================
@@ -303,9 +306,7 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 
 				velocity.y = jump_velocity * gravity_sign()
-
-				if $JumpSound.stream != null:
-					$JumpSound.play()
+				jump_sound.play()
 
 		move_and_slide()
 

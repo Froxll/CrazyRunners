@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dtgosouql2ofb"]
+[gd_scene load_steps=30 format=3 uid="uid://dtgosouql2ofb"]
 
 [ext_resource type="Texture2D" uid="uid://cpf4gk1ecmiwd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_idle.png" id="1_qhqgy"]
 [ext_resource type="Script" uid="uid://bdsxfk0gvhjv5" path="res://scripts/player.gd" id="1_qlg0r"]
@@ -31,6 +31,10 @@
 [ext_resource type="Texture2D" uid="uid://bkpilyh862ldd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_jump.png" id="15_pf23h"]
 [ext_resource type="Texture2D" uid="uid://dg3u7asg5hnas" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_03.png" id="16_60mlk"]
 [ext_resource type="Texture2D" uid="uid://bddxkeqjcwqbt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_04.png" id="17_i4ail"]
+[ext_resource type="AudioStream" uid="uid://cj1p20a7726ps" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump.ogg" id="23_4ni07"]
+[ext_resource type="AudioStream" uid="uid://21ri1gbkc1ef" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump-high.ogg" id="24_ujl30"]
+[ext_resource type="AudioStream" uid="uid://kgh7vx5a232s" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_bump.ogg" id="25_31cv2"]
+[ext_resource type="AudioStream" uid="uid://cdrr8lqh44jgr" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_hurt.ogg" id="26_pf23h"]
 [ext_resource type="Texture2D" uid="uid://cedihf7nycu6q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_01.png" id="21_md1ol"]
 [ext_resource type="Texture2D" uid="uid://cs11c2gph5up5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_02.png" id="22_bj30b"]
 [ext_resource type="Texture2D" uid="uid://be2y1k4yf0err" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_03.png" id="23_jc3p3"]
@@ -45,7 +49,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_fulsm")
 }],
-"loop": 1,
+"loop": true,
 "name": &"BeigeIdle",
 "speed": 5.0
 }, {
@@ -53,7 +57,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_4r5pv")
 }],
-"loop": 1,
+"loop": true,
 "name": &"BeigeJump",
 "speed": 5.0
 }, {
@@ -84,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_i4ail")
 }],
-"loop": 1,
+"loop": true,
 "name": &"BeigeWalk",
 "speed": 5.0
 }, {
@@ -92,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_smehm")
 }],
-"loop": 1,
+"loop": true,
 "name": &"DashLeft",
 "speed": 5.0
 }, {
@@ -100,7 +104,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ur7pv")
 }],
-"loop": 1,
+"loop": true,
 "name": &"DashRight",
 "speed": 5.0
 }, {
@@ -108,7 +112,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_y4r1p")
 }],
-"loop": 1,
+"loop": true,
 "name": &"DashUp",
 "speed": 5.0
 }, {
@@ -125,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("12_ke2ow")
 }],
-"loop": 0,
+"loop": false,
 "name": &"GravityFlip",
 "speed": 16.0
 }, {
@@ -230,7 +234,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("14_4r5pv")
 }],
-"loop": 0,
+"loop": false,
 "name": &"YellowToBeigeTransform",
 "speed": 8.0
 }]
@@ -255,14 +259,24 @@ frame_progress = 1.0
 position = Vector2(-1, 19)
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=422229316]
-
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=127629276]
-
-[node name="Hurtbox" type="Area2D" parent="." unique_id=748655666 groups=["player_hurtbox"]]
+[node name="Hurtbox" type="Area2D" parent="." groups=["player_hurtbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1181638712]
 position = Vector2(-0.5, 18)
 shape = SubResource("RectangleShape2D_tuyoq")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=208454219]
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("23_4ni07")
+
+[node name="DashSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("24_ujl30")
+
+[node name="BounceSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("25_31cv2")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("26_pf23h")
