@@ -1,13 +1,193 @@
-[gd_scene format=3 uid="uid://dtgosouql2ofb"]
+[gd_scene load_steps=30 format=3 uid="uid://dtgosouql2ofb"]
 
 [ext_resource type="Texture2D" uid="uid://cpf4gk1ecmiwd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_idle.png" id="1_qhqgy"]
 [ext_resource type="Script" uid="uid://bdsxfk0gvhjv5" path="res://scripts/player.gd" id="1_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://c0j6u70ull6jy" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_walk_a.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://l8yjnv4hetn1" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_idle.png" id="2_fulsm"]
 [ext_resource type="Texture2D" uid="uid://1se3d8xbd71h" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_jump.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://ola1tes23lwu" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/dash_gauche_1.png" id="2_smehm"]
+[ext_resource type="Texture2D" uid="uid://bevsiadil7uic" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_jump.png" id="3_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://bvqi6h2q877nm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_walk_b.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://bf0ui85o1skwm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/dash_droite_1.png" id="3_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://dqn622qmbajmm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_walk_a.png" id="4_60mlk"]
+[ext_resource type="Texture2D" uid="uid://d0fhklgqxlfdm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/dash_haut_1_sans_fumee.png" id="4_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://bj0ygtef3yfb2" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_walk_b.png" id="5_i4ail"]
+[ext_resource type="Texture2D" uid="uid://do2tbqc1htli3" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_01.png" id="5_wnwbv"]
+[ext_resource type="Texture2D" uid="uid://cqm5ng4kqb661" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_02.png" id="6_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://tgk4lkxgwxqs" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/beige_vers_vert_03.png" id="7_487ah"]
+[ext_resource type="Texture2D" uid="uid://cwik3d3anmp8b" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_front.png" id="8_md1ol"]
+[ext_resource type="Texture2D" uid="uid://dy00gsw87ggjt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_01.png" id="9_a38lo"]
+[ext_resource type="Texture2D" uid="uid://dplxvssc3q6jy" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_front.png" id="9_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://cqs7jheby8fly" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_02.png" id="10_4ni07"]
+[ext_resource type="Texture2D" uid="uid://bxuttt6gwcprd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_03.png" id="11_l71n6"]
+[ext_resource type="Texture2D" uid="uid://c4ia2pd3cvxhm" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/gravity_flip_04.png" id="12_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://c2cx0slx1ralq" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_duck.png" id="13_31cv2"]
+[ext_resource type="Texture2D" uid="uid://dtg1yfrqlcfoi" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_idle.png" id="13_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://8anyt5b8an3s" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_beige_front.png" id="14_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://bttb3lepj867q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_01.png" id="14_fulsm"]
+[ext_resource type="Texture2D" uid="uid://dsxivqswgfblq" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_a.png" id="14_ujl30"]
+[ext_resource type="Texture2D" uid="uid://cobocd3exjg8" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_02.png" id="15_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://dnkpb53w08w36" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_b.png" id="15_31cv2"]
+[ext_resource type="Texture2D" uid="uid://bkpilyh862ldd" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_jump.png" id="15_pf23h"]
+[ext_resource type="Texture2D" uid="uid://dg3u7asg5hnas" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_03.png" id="16_60mlk"]
+[ext_resource type="Texture2D" uid="uid://bddxkeqjcwqbt" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/transform_04.png" id="17_i4ail"]
+[ext_resource type="AudioStream" uid="uid://cj1p20a7726ps" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump.ogg" id="23_4ni07"]
+[ext_resource type="AudioStream" uid="uid://21ri1gbkc1ef" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump-high.ogg" id="24_ujl30"]
+[ext_resource type="AudioStream" uid="uid://kgh7vx5a232s" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_bump.ogg" id="25_31cv2"]
+[ext_resource type="AudioStream" uid="uid://cdrr8lqh44jgr" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_hurt.ogg" id="26_pf23h"]
+[ext_resource type="Texture2D" uid="uid://cedihf7nycu6q" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_01.png" id="21_md1ol"]
+[ext_resource type="Texture2D" uid="uid://cs11c2gph5up5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_02.png" id="22_bj30b"]
+[ext_resource type="Texture2D" uid="uid://be2y1k4yf0err" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/green_to_yellow_03.png" id="23_jc3p3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
+atlas = ExtResource("13_ke2ow")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tuyoq"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fulsm")
+}],
+"loop": true,
+"name": &"BeigeIdle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4r5pv")
+}],
+"loop": true,
+"name": &"BeigeJump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_4r5pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wnwbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_487ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}],
+"loop": 0,
+"name": &"BeigeToGreenTransform",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_60mlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i4ail")
+}],
+"loop": true,
+"name": &"BeigeWalk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_smehm")
+}],
+"loop": true,
+"name": &"DashLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ur7pv")
+}],
+"loop": true,
+"name": &"DashRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_y4r1p")
+}],
+"loop": true,
+"name": &"DashUp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_a38lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4ni07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l71n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ke2ow")
+}],
+"loop": false,
+"name": &"GravityFlip",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_31cv2")
+}],
+"loop": 1,
+"name": &"GreenGlide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf23h")
+}],
+"loop": 1,
+"name": &"GreenIdle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_pf23h")
+}],
+"loop": 1,
+"name": &"GreenJump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}],
+"loop": 0,
+"name": &"GreenToYellowTransform",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_31cv2")
+}],
+"loop": 1,
+"name": &"GreenWalk",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_qhqgy")
@@ -34,36 +214,69 @@ animations = [{
 "loop": 1,
 "name": &"Walk",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_fulsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4r5pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_60mlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_i4ail")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4r5pv")
+}],
+"loop": false,
+"name": &"YellowToBeigeTransform",
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
-size = Vector2(62, 86)
+size = Vector2(58, 78)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
-radius = 30.0
-height = 88.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(61, 80)
 
-[node name="Player" type="CharacterBody2D" unique_id=1421694259 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=676587105 groups=["player"]]
 script = ExtResource("1_qlg0r")
 speed = 400.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=142893420]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1893118555]
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"Idle"
-frame_progress = 0.41731688
+animation = &"GreenToYellowTransform"
+frame = 4
+frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293841157]
-position = Vector2(1, 15)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1314719402]
+position = Vector2(-1, 19)
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=461914796]
+[node name="Hurtbox" type="Area2D" parent="." groups=["player_hurtbox"]]
 
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=559931700]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1181638712]
+position = Vector2(-0.5, 18)
+shape = SubResource("RectangleShape2D_tuyoq")
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=416394699 groups=["player_hurtbox"]]
+[node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2041144829]
-position = Vector2(0, 16)
-shape = SubResource("CapsuleShape2D_qlg0r")
+[node name="SFX" type="Node" parent="."]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1687698357]
+[node name="JumpSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("23_4ni07")
+
+[node name="DashSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("24_ujl30")
+
+[node name="BounceSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("25_31cv2")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("26_pf23h")
