@@ -11,7 +11,6 @@ extends CharacterBody2D
 @onready var dash_sound: AudioStreamPlayer = $SFX/DashSound
 
 
-
 # =====================================
 # CAMERA
 # =====================================
@@ -64,11 +63,24 @@ var target_form: int = Form.YELLOW
 
 var is_transforming: bool = false
 
-var active_transform_animation: StringName = &""
-
 const YELLOW_TO_BEIGE: StringName = &"YellowToBeigeTransform"
+const YELLOW_TO_GREEN: StringName = &"YellowToGreenTransform"
 const BEIGE_TO_GREEN: StringName = &"BeigeToGreenTransform"
 const GREEN_TO_YELLOW: StringName = &"GreenToYellowTransform"
+
+var active_transform_animation: StringName = &""
+var active_transition_result_form: int = Form.YELLOW
+
+# Permet d'enchainer plusieurs transformations
+var transition_queue: Array[Dictionary] = []
+
+
+# =====================================
+# PANNEAUX DE TRANSFORMATION
+# =====================================
+
+# Panneaux actuellement accessibles au joueur
+var nearby_transform_signs: Array[Area2D] = []
 
 
 # =====================================
@@ -101,10 +113,12 @@ func _ready() -> void:
 
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 
+	# Forme initiale
 	current_form = Form.YELLOW
 	target_form = Form.YELLOW
 
 	is_transforming = false
+	transition_queue.clear()
 
 	gravity_inverted = false
 	is_gravity_flipping = false
@@ -114,9 +128,12 @@ func _ready() -> void:
 	is_dashing = false
 	can_dash = true
 
+	nearby_transform_signs.clear()
+
 	up_direction = Vector2.UP
 
 	animated_sprite.rotation = 0.0
+	animated_sprite.flip_h = false
 	animated_sprite.play("Idle")
 
 	# Signal de fin des animations
@@ -146,7 +163,11 @@ func _ready() -> void:
 	var offset_x := visible_width * (0.5 - player_screen_ratio)
 
 	camera_x = global_position.x + offset_x
-	camera.global_position = Vector2(camera_x, camera_fixed_y)
+
+	camera.global_position = Vector2(
+		camera_x,
+		camera_fixed_y
+	)
 
 	camera.reset_physics_interpolation()
 
@@ -166,23 +187,46 @@ func _physics_process(delta: float) -> void:
 		update_camera(delta)
 		return
 
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := Input.get_axis(
+		"move_left",
+		"move_right"
+	)
 
 	var gravity_changed_this_frame := false
 
 	# =================================
-	# TRANSFORMATION
+	# TRANSFORMATION VIA PANNEAU
 	# =================================
 
 	if Input.is_action_just_pressed("transform"):
 
-		if not is_dashing and not is_gravity_flipping:
+		var sign := get_nearest_transform_sign()
 
-			if is_on_floor():
+		if sign != null and sign.has_method("get_target_form"):
 
-				var next_form := (current_form + 1) % 3
+			# Le panneau utilise :
+			# 0 = Beige
+			# 1 = Green
+			# 2 = Yellow
+			var sign_target := int(
+				sign.call("get_target_form")
+			)
 
-				start_form_transition(next_form)
+			var requested_form := -1
+
+			match sign_target:
+
+				0:
+					requested_form = Form.BEIGE
+
+				1:
+					requested_form = Form.GREEN
+
+				2:
+					requested_form = Form.YELLOW
+
+			# La transformation doit etre autorisee
+			if requested_form != -1 and start_form_transition(requested_form):
 
 				update_camera(delta)
 				return
@@ -196,6 +240,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("invert_gravity"):
 
 			if not is_gravity_flipping and not is_dashing:
+
 				toggle_gravity()
 				gravity_changed_this_frame = true
 
@@ -213,6 +258,7 @@ func _physics_process(delta: float) -> void:
 
 				# Planage uniquement pendant la chute
 				if velocity.y >= 0.0:
+
 					is_gliding = true
 
 	# =================================
@@ -222,6 +268,7 @@ func _physics_process(delta: float) -> void:
 	if current_form == Form.YELLOW:
 
 		if is_on_floor() and not is_dashing:
+
 			can_dash = true
 
 	else:
@@ -235,9 +282,11 @@ func _physics_process(delta: float) -> void:
 	if not is_dashing:
 
 		if direction > 0.0:
+
 			facing_right = true
 
 		elif direction < 0.0:
+
 			facing_right = false
 
 	# =================================
@@ -249,6 +298,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("dash"):
 
 			if can_dash and not is_dashing and not is_gravity_flipping:
+
 				start_dash(direction)
 
 	# =================================
@@ -264,6 +314,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 		if dash_time_remaining <= 0.0 or dash_hit_obstacle():
+
 			stop_dash()
 
 	# =================================
@@ -284,7 +335,10 @@ func _physics_process(delta: float) -> void:
 				velocity.y += glide_gravity * delta
 
 				# Limiter la vitesse de chute
-				velocity.y = minf(velocity.y, glide_max_fall_speed)
+				velocity.y = minf(
+					velocity.y,
+					glide_max_fall_speed
+				)
 
 			else:
 
@@ -306,7 +360,9 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 
 				velocity.y = jump_velocity * gravity_sign()
-				jump_sound.play()
+
+				if jump_sound.stream != null:
+					jump_sound.play()
 
 		move_and_slide()
 
@@ -319,46 +375,280 @@ func _physics_process(delta: float) -> void:
 
 
 # =====================================
-# GESTION DES TRANSFORMATIONS
+# ENREGISTREMENT DES PANNEAUX
 # =====================================
 
-func start_form_transition(new_form: int) -> void:
+func register_transform_sign(sign: Area2D) -> void:
 
+	if not is_instance_valid(sign):
+		return
+
+	# Eviter les doublons
+	if not nearby_transform_signs.has(sign):
+
+		nearby_transform_signs.append(sign)
+
+
+func unregister_transform_sign(sign: Area2D) -> void:
+
+	nearby_transform_signs.erase(sign)
+
+
+# =====================================
+# RECHERCHE DU PANNEAU LE PLUS PROCHE
+# =====================================
+
+func get_nearest_transform_sign() -> Area2D:
+
+	var nearest_sign: Area2D = null
+	var nearest_distance: float = INF
+
+	for sign in nearby_transform_signs:
+
+		# Ignorer les panneaux supprimes
+		if not is_instance_valid(sign):
+			continue
+
+		if not sign.is_inside_tree():
+			continue
+
+		# Calculer la distance au personnage
+		var distance := global_position.distance_squared_to(
+			sign.global_position
+		)
+
+		if distance < nearest_distance:
+
+			nearest_distance = distance
+			nearest_sign = sign
+
+	return nearest_sign
+
+
+# =====================================
+# DEMANDE DE TRANSFORMATION
+# =====================================
+
+func start_form_transition(new_form: int) -> bool:
+
+	# Ne pas interrompre une action speciale
 	if is_transforming or is_dashing or is_gravity_flipping:
-		return
+		return false
 
+	# Pas de transformation vers la meme forme
 	if new_form == current_form:
-		return
+		return false
+
+	# Transformation uniquement au sol
+	if not is_on_floor():
+		return false
+
+	# Ne pas transformer au plafond
+	if gravity_inverted:
+		return false
+
+	# Verifier la forme demandee
+	if new_form < Form.YELLOW or new_form > Form.GREEN:
+		return false
 
 	target_form = new_form
 
-	# Choisir l'animation de transformation
+	# Vider les anciennes transitions
+	transition_queue.clear()
+
+	# =================================
+	# CHOISIR LA SEQUENCE
+	# =================================
+
 	match current_form:
 
 		Form.YELLOW:
-			active_transform_animation = YELLOW_TO_BEIGE
+
+			if new_form == Form.BEIGE:
+
+				add_transition_step(
+					YELLOW_TO_BEIGE,
+					Form.BEIGE
+				)
+
+			elif new_form == Form.GREEN:
+
+				# Jaune -> Vert directement, sans passer par Beige
+				add_transition_step(
+					YELLOW_TO_GREEN,
+					Form.GREEN
+				)
 
 		Form.BEIGE:
-			active_transform_animation = BEIGE_TO_GREEN
+
+			if new_form == Form.GREEN:
+
+				add_transition_step(
+					BEIGE_TO_GREEN,
+					Form.GREEN
+				)
+
+			elif new_form == Form.YELLOW:
+
+				# Jouer jaune -> beige a l'envers
+				add_transition_step(
+					YELLOW_TO_BEIGE,
+					Form.YELLOW,
+					true
+				)
 
 		Form.GREEN:
-			active_transform_animation = GREEN_TO_YELLOW
+
+			if new_form == Form.BEIGE:
+
+				# Jouer beige -> vert a l'envers
+				add_transition_step(
+					BEIGE_TO_GREEN,
+					Form.BEIGE,
+					true
+				)
+
+			elif new_form == Form.YELLOW:
+
+				add_transition_step(
+					GREEN_TO_YELLOW,
+					Form.YELLOW
+				)
+
+	if transition_queue.is_empty():
+		return false
+
+	# =================================
+	# PREPARER LA TRANSFORMATION
+	# =================================
 
 	is_transforming = true
 
-	# Annuler les pouvoirs en cours
 	is_dashing = false
-	can_dash = target_form == Form.YELLOW
 	is_gliding = false
 
 	velocity = Vector2.ZERO
+
+	# Reinitialiser l'orientation physique
+	gravity_inverted = false
+	up_direction = Vector2.UP
 
 	# Reinitialiser l'orientation visuelle
 	animated_sprite.flip_h = false
 	animated_sprite.rotation = 0.0
 
+	# Verifier les animations avant de lancer une transition
+	for step in transition_queue:
+		var anim_name: StringName = step["animation"]
+		if animated_sprite.sprite_frames == null or not animated_sprite.sprite_frames.has_animation(anim_name):
+			push_warning("Animation de transformation manquante : " + String(anim_name))
+			transition_queue.clear()
+			is_transforming = false
+			return false
+
+	# Lancer la premiere animation
+	play_next_transition_step()
+
+	return true
+
+
+# =====================================
+# AJOUTER UNE ETAPE DE TRANSFORMATION
+# =====================================
+
+func add_transition_step(
+	animation_name: StringName,
+	result_form: int,
+	play_reverse: bool = false
+) -> void:
+
+	transition_queue.append({
+		"animation": animation_name,
+		"result_form": result_form,
+		"reverse": play_reverse
+	})
+
+
+# =====================================
+# JOUER LA PROCHAINE ETAPE
+# =====================================
+
+func play_next_transition_step() -> void:
+
+	# Toutes les animations sont terminees
+	if transition_queue.is_empty():
+
+		finish_form_transition()
+		return
+
+	# Recuperer la prochaine animation
+	var step: Dictionary = transition_queue.pop_front()
+
+	active_transform_animation = StringName(
+		step["animation"]
+	)
+
+	active_transition_result_form = int(
+		step["result_form"]
+	)
+
+	var play_reverse: bool = bool(
+		step["reverse"]
+	)
+
 	animated_sprite.stop()
-	animated_sprite.play(active_transform_animation)
+
+	# Jouer normalement ou a l'envers
+	if play_reverse:
+
+		animated_sprite.play_backwards(
+			active_transform_animation
+		)
+
+	else:
+
+		animated_sprite.play(
+			active_transform_animation
+		)
+
+
+# =====================================
+# TERMINER LA TRANSFORMATION
+# =====================================
+
+func finish_form_transition() -> void:
+
+	current_form = target_form
+	is_transforming = false
+
+	active_transform_animation = &""
+
+	transition_queue.clear()
+
+	# Reinitialiser la gravite
+	gravity_inverted = false
+	up_direction = Vector2.UP
+
+	# Reinitialiser les mouvements
+	velocity = Vector2.ZERO
+
+	is_gliding = false
+	is_dashing = false
+
+	# Dash disponible seulement en jaune
+	can_dash = current_form == Form.YELLOW
+
+	# Reinitialiser le sprite
+	animated_sprite.rotation = 0.0
+	animated_sprite.flip_h = false
+
+	# Revenir a l'animation normale
+	var direction := Input.get_axis(
+		"move_left",
+		"move_right"
+	)
+
+	update_animation(direction)
 
 
 # =====================================
@@ -368,31 +658,18 @@ func start_form_transition(new_form: int) -> void:
 func _on_animation_finished() -> void:
 
 	# =================================
-	# FIN DE TRANSFORMATION
+	# FIN D'UNE ETAPE DE TRANSFORMATION
 	# =================================
 
 	if is_transforming:
 
 		if animated_sprite.animation == active_transform_animation:
 
-			current_form = target_form
+			# Enregistrer la forme obtenue
+			current_form = active_transition_result_form
 
-			is_transforming = false
-
-			# Reinitialiser la gravite
-			gravity_inverted = false
-			up_direction = Vector2.UP
-
-			velocity = Vector2.ZERO
-
-			animated_sprite.rotation = 0.0
-			animated_sprite.flip_h = false
-
-			is_gliding = false
-
-			var direction := Input.get_axis("move_left", "move_right")
-
-			update_animation(direction)
+			# Continuer ou terminer la transformation
+			play_next_transition_step()
 
 			return
 
@@ -407,17 +684,23 @@ func _on_animation_finished() -> void:
 			is_gravity_flipping = false
 
 			if gravity_inverted:
+
 				animated_sprite.rotation = PI
+
 			else:
+
 				animated_sprite.rotation = 0.0
 
-			var direction := Input.get_axis("move_left", "move_right")
+			var direction := Input.get_axis(
+				"move_left",
+				"move_right"
+			)
 
 			update_animation(direction)
 
 
 # =====================================
-# GESTION DE LA GRAVITE
+# GESTION DE LA GRAVITE - BEIGE
 # =====================================
 
 func gravity_sign() -> float:
@@ -430,13 +713,20 @@ func gravity_sign() -> float:
 
 func toggle_gravity() -> void:
 
+	# Pouvoir reserve au personnage beige
+	if current_form != Form.BEIGE:
+		return
+
 	is_gravity_flipping = true
 
 	gravity_inverted = not gravity_inverted
 
 	if gravity_inverted:
+
 		up_direction = Vector2.DOWN
+
 	else:
+
 		up_direction = Vector2.UP
 
 	velocity.y = 0.0
@@ -452,7 +742,9 @@ func toggle_gravity() -> void:
 
 	else:
 
-		animated_sprite.play_backwards(GRAVITY_ANIMATION)
+		animated_sprite.play_backwards(
+			GRAVITY_ANIMATION
+		)
 
 
 # =====================================
@@ -464,13 +756,22 @@ func play_skin_animation(base_name: String) -> void:
 	match current_form:
 
 		Form.YELLOW:
-			animated_sprite.play(StringName(base_name))
+
+			animated_sprite.play(
+				StringName(base_name)
+			)
 
 		Form.BEIGE:
-			animated_sprite.play(StringName("Beige" + base_name))
+
+			animated_sprite.play(
+				StringName("Beige" + base_name)
+			)
 
 		Form.GREEN:
-			animated_sprite.play(StringName("Green" + base_name))
+
+			animated_sprite.play(
+				StringName("Green" + base_name)
+			)
 
 
 # =====================================
@@ -508,11 +809,18 @@ func start_dash(horizontal_input: float) -> void:
 	else:
 
 		if facing_right:
+
 			dash_direction = Vector2.RIGHT
+
 		else:
+
 			dash_direction = Vector2.LEFT
 
 	velocity = dash_direction * dash_speed
+
+	# Son du dash
+	if dash_sound.stream != null:
+		dash_sound.play()
 
 
 func dash_hit_obstacle() -> bool:
@@ -544,7 +852,7 @@ func update_animation(direction: float) -> void:
 		return
 
 	# =================================
-	# DASH
+	# DASH - JAUNE
 	# =================================
 
 	if is_dashing:
@@ -572,7 +880,7 @@ func update_animation(direction: float) -> void:
 	animated_sprite.flip_h = (not facing_right) != gravity_inverted
 
 	# =================================
-	# PLANAGE
+	# PLANAGE - VERT
 	# =================================
 
 	if is_gliding and current_form == Form.GREEN:
@@ -605,18 +913,24 @@ func update_camera(delta: float) -> void:
 
 	var visible_width := get_viewport_rect().size.x / camera.zoom.x
 
+	# 30 % derriere, 70 % devant
 	var offset_x := visible_width * (0.5 - player_screen_ratio)
 
 	var target_x := global_position.x + offset_x
 
 	var weight := 1.0 - exp(-camera_follow_speed * delta)
 
-	camera_x = lerpf(camera_x, target_x, weight)
+	camera_x = lerpf(
+		camera_x,
+		target_x,
+		weight
+	)
 
 	camera.global_position = Vector2(
 		camera_x,
 		camera_fixed_y
 	)
 
+	# Garder la camera principale
 	if not camera.is_current():
 		camera.make_current()
