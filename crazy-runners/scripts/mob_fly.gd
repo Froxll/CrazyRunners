@@ -32,9 +32,15 @@ func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_hurtbox"):
 		var player = area.owner
 		if area.global_position.y < global_position.y - 40.0:
+			var bounce_sound = player.get_node_or_null("SFX/BounceSound")
+			if bounce_sound:
+				bounce_sound.play()
 			print("Mob ecrasé")
-			player.velocity.y = -400
+			player.velocity.y = -500
 			queue_free()
 		else:
 			print("Joueur mort")
+			var death_sound:  = player.get_node_or_null("SFX/DeathSound")
+			if death_sound:
+				death_sound.play()
 			get_tree().call_deferred("reload_current_scene")

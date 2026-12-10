@@ -7,6 +7,9 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = $Camera2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
+@onready var dash_sound: AudioStreamPlayer = $SFX/DashSound
+
 
 # =====================================
 # CAMERA
@@ -147,7 +150,7 @@ func _physics_process(delta: float) -> void:
 	# =================================
 
 	# Fonctionne au sol normal ou au plafond inverse
-	if is_on_floor() and not is_dashing and not gravity_changed_this_frame:
+	if is_on_floor() and not is_dashing and not is_transformed and not gravity_changed_this_frame:
 		can_dash = true
 
 	# =================================
@@ -165,8 +168,9 @@ func _physics_process(delta: float) -> void:
 	# =================================
 
 	if Input.is_action_just_pressed("dash"):
-		if can_dash and not is_dashing and not is_gravity_flipping:
+		if can_dash and not is_dashing and not is_transformed and not is_gravity_flipping:
 			start_dash(direction)
+			dash_sound.play()
 
 	# =================================
 	# DEPLACEMENT PENDANT DASH
@@ -199,9 +203,7 @@ func _physics_process(delta: float) -> void:
 		if not gravity_changed_this_frame:
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 				velocity.y = jump_velocity * gravity_sign()
-
-				if $JumpSound.stream != null:
-					$JumpSound.play()
+				jump_sound.play()
 
 		move_and_slide()
 
