@@ -2,8 +2,8 @@ extends Control
 
 signal next_level_requested
 
-@export var three_star_max_sec: float = 15.0
-@export var two_star_max_sec: float = 35.0
+@export var three_star_max_sec: float = 24.0
+@export var two_star_max_sec: float = 33.0
 @export var star_filled_texture: Texture2D
 @export var star_empty_texture: Texture2D
 
