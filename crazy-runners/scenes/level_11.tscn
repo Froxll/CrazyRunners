@@ -124,3 +124,17 @@ target_form = 1
 
 [node name="Player" parent="." instance=ExtResource("2_n7e6d")]
 position = Vector2(303, 322)
+
+[node name="FinishFlag" parent="." instance=ExtResource("10_85d4n")]
+position = Vector2(5958, 161)
+
+[node name="Chronometer" parent="." instance=ExtResource("12_cq3or")]
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+
+[node name="MainMenu" parent="MenuLayer" instance=ExtResource("13_hytav")]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+metadata/_edit_use_anchors_ = true
