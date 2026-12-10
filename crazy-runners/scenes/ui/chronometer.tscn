@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://xmtc361fv4uq"]
+
+[ext_resource type="Script" uid="uid://8g81fstp8py8" path="res://scripts/chronometer.gd" id="1_gmnqs"]
+[ext_resource type="FontFile" uid="uid://c1dkqvwpqj457" path="res://assets/fonts/edo_sz/edosz.ttf" id="2_guvod"]
+
+[node name="Chronometer" type="CanvasLayer" unique_id=68430154]
+script = ExtResource("1_gmnqs")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2020060976]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_bottom = 580
+
+[node name="TimeLabel" type="Label" parent="MarginContainer" unique_id=2027918003]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_guvod")
+theme_override_font_sizes/font_size = 30
+text = "Time : 00:00.00"

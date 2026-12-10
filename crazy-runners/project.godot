@@ -19,6 +19,10 @@ run/main_scene="uid://dyxmk87wn8pwk"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SaveManager="*uid://be31yrb7xhoge"
+
 [display]
 
 window/size/window_width_override=1152

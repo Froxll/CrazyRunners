@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://hk6ncyhn6b50"]
+
+[ext_resource type="Script" uid="uid://bred6n2lk6ogm" path="res://victory_screen.gd" id="1_1juoc"]
+[ext_resource type="Texture2D" uid="uid://cmatmvt2dlbvb" path="res://assets/PaperUIKit/PNGs/Buttons/CheckboxStarFill.png" id="2_u4hde"]
+[ext_resource type="Texture2D" uid="uid://d2lpx1g4dgut3" path="res://assets/PaperUIKit/PNGs/Backgrounds/BackgroundSaveMenu.png" id="2_wbi6c"]
+[ext_resource type="FontFile" uid="uid://c1dkqvwpqj457" path="res://assets/fonts/edo_sz/edosz.ttf" id="3_u4hde"]
+[ext_resource type="Texture2D" uid="uid://b3byvwjo1s4yx" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeGreen.png" id="4_66hvp"]
+[ext_resource type="Texture2D" uid="uid://bjavcea2np3jm" path="res://assets/PaperUIKit/PNGs/Buttons/LargeButtons/ButtonLargeRed.png" id="5_a2cu1"]
+[ext_resource type="Texture2D" uid="uid://cmp2bj86f6djt" path="res://assets/PaperUIKit/PNGs/Buttons/CheckBoxStar.png" id="6_uycue"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_soh3c"]
+texture = ExtResource("4_66hvp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi7c6"]
+texture = ExtResource("4_66hvp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ggqyy"]
+texture = ExtResource("4_66hvp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i8wvc"]
+texture = ExtResource("5_a2cu1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_if5gt"]
+texture = ExtResource("5_a2cu1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjqpx"]
+texture = ExtResource("5_a2cu1")
+
+[node name="VictoryScreen" type="Control" unique_id=239747547]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1juoc")
+star_filled_texture = ExtResource("2_u4hde")
+star_empty_texture = ExtResource("6_uycue")
+
+[node name="Background" type="TextureRect" parent="." unique_id=771745368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 107.0
+offset_top = 62.0
+offset_right = 992.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_wbi6c")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=432307971]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 197.0
+offset_top = 136.0
+offset_right = 512.0
+offset_bottom = 187.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_u4hde")
+theme_override_font_sizes/font_size = 45
+text = "Level Complete"
+
+[node name="TimeLabel" type="Label" parent="." unique_id=234047474]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 649.0
+offset_top = 135.0
+offset_right = 919.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_u4hde")
+theme_override_font_sizes/font_size = 45
+text = "Time: 00:00.00"
+
+[node name="NextLevelButton" type="Button" parent="." unique_id=1968713111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 656.0
+offset_top = 400.0
+offset_right = 905.0
+offset_bottom = 516.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_u4hde")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_soh3c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pi7c6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ggqyy")
+text = "Next Level"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1049887079]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 204.0
+offset_top = 439.0
+offset_right = 453.0
+offset_bottom = 555.0
+theme_override_fonts/font = ExtResource("3_u4hde")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_i8wvc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_if5gt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jjqpx")
+text = "Quit"
+
+[node name="Star1" type="TextureRect" parent="." unique_id=1205513360]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 409.0
+offset_top = 321.0
+offset_right = 509.0
+offset_bottom = 421.0
+texture = ExtResource("6_uycue")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="." unique_id=2140826041]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 634.0
+offset_top = 321.0
+offset_right = 734.0
+offset_bottom = 421.0
+texture = ExtResource("6_uycue")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="." unique_id=1533943894]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 509.0
+offset_top = 220.0
+offset_right = 634.0
+offset_bottom = 345.0
+texture = ExtResource("6_uycue")
+expand_mode = 1

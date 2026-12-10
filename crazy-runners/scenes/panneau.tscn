@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://b2adc0w1nnram"]
+[gd_scene format=3 uid="uid://b2adc0w1nnram"]
 
 [ext_resource type="Script" uid="uid://b2wqorghb5dlo" path="res://scripts/panneau.gd" id="1_6uctv"]
 [ext_resource type="Texture2D" uid="uid://vsq2ykyv0d85" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/sign.png" id="1_7n8k6"]
