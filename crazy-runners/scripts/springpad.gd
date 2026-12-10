@@ -5,6 +5,7 @@ extends Area2D
 @export var bounce_velocity: float = 700.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var boing_sound: AudioStreamPlayer = $BoingSound
 
 
 func _ready() -> void:
@@ -32,6 +33,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	# Jouer l'animation du ressort
 	animated_sprite.play("bounce")
+	boing_sound.play()
 
 	print("Spring Pad activé !")
 
